@@ -1,0 +1,38 @@
+# Build output
+target/
+out/
+build/
+
+# Maven local/runtime files
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+logs/
+
+# Environment and local config
+.env
+.env.*
+application-local.yml
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime/temp files
+*.pid
+*.tmp
+*.swp
+*.swo
