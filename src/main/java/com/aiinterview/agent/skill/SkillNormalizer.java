@@ -2,11 +2,7 @@ package com.aiinterview.agent.skill;
 
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
-import java.util.EnumSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Component
 public class SkillNormalizer {

@@ -1,7 +1,7 @@
 package com.aiinterview.agent.interview;
 
-import com.aiinterview.agent.interview.domain.InterviewStatus;
 import com.aiinterview.agent.infrastructure.persistence.*;
+import com.aiinterview.agent.interview.domain.InterviewStatus;
 import com.aiinterview.agent.model.GeneratedQuestion;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

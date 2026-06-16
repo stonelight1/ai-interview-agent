@@ -10,11 +10,12 @@ public class RiskClassifier {
 
     public DiagnosisLevel classify(boolean covered, BigDecimal skillScore, int questionCount,
                                    BigDecimal projectEvidenceAverage, int riskTagCount,
-                                   boolean needsProjectEvidence, boolean depthInsufficient) {
+                                   boolean hasLowCorrectness, boolean needsProjectEvidence,
+                                   boolean depthInsufficient) {
         if (!covered) {
             return DiagnosisLevel.EVIDENCE_MISSING;
         }
-        if (skillScore.compareTo(BigDecimal.valueOf(2.0)) < 0 || riskTagCount >= 2) {
+        if (skillScore.compareTo(BigDecimal.valueOf(2.0)) < 0 || riskTagCount >= 2 && hasLowCorrectness) {
             return DiagnosisLevel.HIGH_RISK;
         }
         if (skillScore.compareTo(BigDecimal.valueOf(3.0)) < 0

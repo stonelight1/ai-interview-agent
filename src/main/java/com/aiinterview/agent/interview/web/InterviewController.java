@@ -1,7 +1,10 @@
 package com.aiinterview.agent.interview.web;
 
 import com.aiinterview.agent.interview.InterviewEngine;
-import com.aiinterview.agent.interview.api.*;
+import com.aiinterview.agent.interview.api.InterviewReportResult;
+import com.aiinterview.agent.interview.api.InterviewStateResult;
+import com.aiinterview.agent.interview.api.StartInterviewResult;
+import com.aiinterview.agent.interview.api.SubmitAnswerResult;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 

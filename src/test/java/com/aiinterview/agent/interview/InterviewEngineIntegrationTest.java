@@ -1,10 +1,14 @@
 package com.aiinterview.agent.interview;
 
+import com.aiinterview.agent.infrastructure.persistence.InterviewPlanRepository;
+import com.aiinterview.agent.infrastructure.persistence.QuestionTurnRepository;
 import com.aiinterview.agent.interview.api.InterviewReportResult;
 import com.aiinterview.agent.interview.api.StartInterviewResult;
 import com.aiinterview.agent.interview.api.SubmitAnswerResult;
 import com.aiinterview.agent.interview.domain.InterviewStatus;
-import com.aiinterview.agent.infrastructure.persistence.QuestionTurnRepository;
+import com.aiinterview.agent.interview.plan.InterviewPlanDocument;
+import com.aiinterview.agent.skill.SkillId;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -23,6 +27,12 @@ class InterviewEngineIntegrationTest {
 
     @Autowired
     private QuestionTurnRepository turnRepository;
+
+    @Autowired
+    private InterviewPlanRepository planRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Test
     void completesTenTurnsAndGeneratesReport() {
@@ -63,6 +73,25 @@ class InterviewEngineIntegrationTest {
 
         assertThat(repeated).isEqualTo(first);
         assertThat(turnRepository.findBySessionIdOrderByTurnNoAsc(started.sessionId())).hasSize(2);
+    }
+
+    @Test
+    void persistsCompletePlanAndQuestionSkillIds() throws Exception {
+        StartInterviewResult started = interviewEngine.startInterview(resume(), jd());
+
+        InterviewPlanDocument plan = objectMapper.readValue(
+                planRepository.findBySessionId(started.sessionId()).orElseThrow().getPlanJson(),
+                InterviewPlanDocument.class);
+
+        assertThat(plan.resumeProfile()).isNotNull();
+        assertThat(plan.jobProfile()).isNotNull();
+        assertThat(plan.requiredSkillSet()).contains(SkillId.JAVA, SkillId.SPRING_BOOT, SkillId.MYSQL, SkillId.REDIS);
+        assertThat(plan.topics()).hasSizeBetween(4, 6);
+        assertThat(plan.topics()).filteredOn(topic -> topic.core()).hasSizeGreaterThanOrEqualTo(3);
+        assertThat(plan.topics().stream().mapToInt(topic -> topic.weight()).sum()).isEqualTo(100);
+
+        assertThat(turnRepository.findBySessionIdAndTurnNo(started.sessionId(), 1).orElseThrow().getSkillIdsJson())
+                .contains("JAVA");
     }
 
     private String resume() {

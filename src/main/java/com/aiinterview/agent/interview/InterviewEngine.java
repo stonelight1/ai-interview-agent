@@ -1,6 +1,9 @@
 package com.aiinterview.agent.interview;
 
-import com.aiinterview.agent.interview.api.*;
+import com.aiinterview.agent.interview.api.InterviewReportResult;
+import com.aiinterview.agent.interview.api.InterviewStateResult;
+import com.aiinterview.agent.interview.api.StartInterviewResult;
+import com.aiinterview.agent.interview.api.SubmitAnswerResult;
 
 public interface InterviewEngine {
     StartInterviewResult startInterview(String resumeText, String jdText);

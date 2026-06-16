@@ -1,9 +1,9 @@
 package com.aiinterview.agent.interview;
 
+import com.aiinterview.agent.infrastructure.persistence.QuestionTurnEntity;
 import com.aiinterview.agent.interview.domain.FinalInterviewDecision;
 import com.aiinterview.agent.interview.plan.InterviewPlanDocument;
 import com.aiinterview.agent.interview.plan.InterviewTopicPlan;
-import com.aiinterview.agent.infrastructure.persistence.QuestionTurnEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.Comparator;
@@ -31,10 +31,18 @@ public class QuestionSelector {
                 .filter(topic -> counts.getOrDefault(topic.topicId(), 0L) == 0)
                 .min(Comparator.comparingInt(InterviewTopicPlan::order))
                 .orElseGet(() -> plan.topics().stream()
+                        .filter(topic -> !topic.core())
+                        .filter(topic -> counts.getOrDefault(topic.topicId(), 0L) == 0)
+                        .min(Comparator.comparingInt(InterviewTopicPlan::order))
+                        .orElseGet(() -> leastAskedTopic(plan, counts)));
+    }
+
+    private InterviewTopicPlan leastAskedTopic(InterviewPlanDocument plan, Map<String, Long> counts) {
+        return plan.topics().stream()
                         .min(Comparator.<InterviewTopicPlan>comparingLong(
                                         topic -> counts.getOrDefault(topic.topicId(), 0L))
-                                .thenComparing(InterviewTopicPlan::core, Comparator.reverseOrder())
+                                .thenComparing(InterviewTopicPlan::core)
                                 .thenComparingInt(InterviewTopicPlan::order))
-                        .orElseThrow());
+                        .orElseThrow();
     }
 }
