@@ -46,6 +46,7 @@ public class InterviewReportEntity extends BaseEntity {
     private String strengthsJson;
     @Column(name = "suggestions_json", columnDefinition = "LONGTEXT")
     private String suggestionsJson;
+    @Column(columnDefinition = "TEXT")
     private String summary;
     @Column(name = "report_json", columnDefinition = "LONGTEXT")
     private String reportJson;

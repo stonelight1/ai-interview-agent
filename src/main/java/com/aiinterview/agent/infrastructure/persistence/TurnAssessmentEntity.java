@@ -37,9 +37,10 @@ public class TurnAssessmentEntity extends BaseEntity {
     @Column(name = "final_decision", nullable = false)
     private FinalInterviewDecision finalDecision;
 
-    @Column(name = "next_question")
+    @Column(name = "next_question", columnDefinition = "TEXT")
     private String nextQuestion;
 
+    @Column(columnDefinition = "TEXT")
     private String reason;
 
     @Column(name = "risk_tags_json", columnDefinition = "LONGTEXT")

@@ -16,7 +16,7 @@ public class InterviewPlanEntity extends BaseEntity {
     @Column(name = "plan_json", nullable = false, columnDefinition = "LONGTEXT")
     private String planJson;
 
-    @Column(name = "plan_summary")
+    @Column(name = "plan_summary", columnDefinition = "TEXT")
     private String planSummary;
 
     protected InterviewPlanEntity() {

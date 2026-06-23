@@ -16,12 +16,10 @@ public class InterviewSessionEntity extends BaseEntity {
     @Column(name = "session_id", nullable = false, unique = true, length = 64)
     private String sessionId;
 
-    @Lob
-    @Column(name = "resume_text", nullable = false)
+    @Column(name = "resume_text", nullable = false, columnDefinition = "MEDIUMTEXT")
     private String resumeText;
 
-    @Lob
-    @Column(name = "jd_text", nullable = false)
+    @Column(name = "jd_text", nullable = false, columnDefinition = "MEDIUMTEXT")
     private String jdText;
 
     @Enumerated(EnumType.STRING)

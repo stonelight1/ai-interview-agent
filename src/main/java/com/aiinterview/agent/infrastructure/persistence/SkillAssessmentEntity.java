@@ -36,6 +36,7 @@ public class SkillAssessmentEntity extends BaseEntity {
     @Column(name = "diagnosis_level", nullable = false, length = 32)
     private DiagnosisLevel diagnosisLevel;
 
+    @Column(columnDefinition = "TEXT")
     private String evidence;
 
     @Column(name = "weakness_json", columnDefinition = "LONGTEXT")

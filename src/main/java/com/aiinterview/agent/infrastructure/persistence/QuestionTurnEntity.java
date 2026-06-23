@@ -29,10 +29,10 @@ public class QuestionTurnEntity extends BaseEntity {
     @Column(name = "skill_ids_json", nullable = false, columnDefinition = "LONGTEXT")
     private String skillIdsJson;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String question;
 
-    @Lob
+    @Column(columnDefinition = "MEDIUMTEXT")
     private String answer;
 
     @Column(name = "answer_duration_seconds")

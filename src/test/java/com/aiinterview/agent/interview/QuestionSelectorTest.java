@@ -24,9 +24,19 @@ class QuestionSelectorTest {
     void selectsUnaskedCoreTopicBeforeFollowUpTargetChanges() {
         InterviewTopicPlan selected = selector.select(plan(),
                 List.of(turn(1, "JAVA_CORE"), turn(2, "SPRING_CORE")),
-                "SPRING_CORE", FinalInterviewDecision.NEXT_TOPIC);
+                "SPRING_CORE", FinalInterviewDecision.FOLLOW_UP);
 
         assertThat(selected.topicId()).isEqualTo("MYSQL_CORE");
+    }
+
+    @Test
+    void allowsFollowUpAfterCoreTopicsAreCovered() {
+        InterviewTopicPlan selected = selector.select(plan(),
+                List.of(turn(1, "JAVA_CORE"), turn(2, "SPRING_CORE"),
+                        turn(3, "MYSQL_CORE"), turn(4, "REDIS_CORE")),
+                "REDIS_CORE", FinalInterviewDecision.FOLLOW_UP);
+
+        assertThat(selected.topicId()).isEqualTo("REDIS_CORE");
     }
 
     @Test
